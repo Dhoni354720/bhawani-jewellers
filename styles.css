@@ -2997,7 +2997,13 @@ button {
     padding-bottom: 14px;
   }
   .rates-controls {
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 8px;
+  }
+  .unit-btn {
+    padding: 6px 10px;
+    font-size: 0.66rem;
   }
   .rates-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

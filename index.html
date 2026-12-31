@@ -387,7 +387,7 @@
           <span class="eyebrow">REAL-TIME BULLION DESK</span>
           <h2 class="section-heading">LIVE GOLD &amp; SILVER RATES</h2>
           <p class="section-sub" id="rateSubtitle">
-            Indicative Indian market rates derived from live international XAU/XAG spot prices &amp; USD/INR exchange rate. Excludes 3% GST &amp; making charges.
+            Indicative Indian retail rates from live XAU/XAG spot + 15% import duty (10% BCD + 5% AIDC) + 3% GST. Excludes making charges.
           </p>
         </div>
 
@@ -400,6 +400,10 @@
             </div>
 
             <div class="rates-controls">
+              <div class="unit-toggle gst-toggle" role="group" aria-label="GST inclusion">
+                <button class="gst-btn unit-btn is-active" type="button" data-gst="incl">Incl. GST</button>
+                <button class="gst-btn unit-btn" type="button" data-gst="excl">Excl. GST</button>
+              </div>
               <div class="unit-toggle" role="group" aria-label="Rate weight unit">
                 <button class="unit-btn is-active" type="button" data-unit="10">Per 10g</button>
                 <button class="unit-btn" type="button" data-unit="1">Per 1g</button>
@@ -453,7 +457,7 @@
           <div class="rate-calculator">
             <div class="calc-label">
               <h4>Quick Value Estimator</h4>
-              <p>Estimate today's metal value before GST &amp; making</p>
+              <p>Estimate today's metal value before making charges</p>
             </div>
             <div class="calc-inputs">
               <select id="calcPurity" aria-label="Select metal purity">
@@ -475,7 +479,7 @@
           </div>
 
           <p class="rate-disclaimer">
-            *Indicative spot conversion includes approximate bullion import duty (~6%) for realistic Indian reference pricing. Contact your showroom for the exact live counter rate.
+            *Indicative spot conversion includes 15% Indian customs duty (10% BCD + 5% AIDC) and optional 3% GST. Local bullion premiums may vary. Contact your showroom for the exact live counter rate.
           </p>
         </div>
       </div>

@@ -7,13 +7,14 @@
 
   const WHATSAPP_NUMBER = ''; // Add country code + phone number to enable direct WhatsApp
   const TROY_OZ_GRAMS = 31.1034768;
-  const INDIA_DUTY_FACTOR = 1.06; // Approx. bullion import duty adjustment for indicative INR retail quote
+  const INDIA_DUTY_FACTOR = 1.15; // India bullion customs duty: 10% BCD + 5% AIDC
+  const INDIA_GST_FACTOR = 1.03;  // 3% GST (toggleable in Live Bullion Desk)
   const STORAGE_KEY = 'jewellery_template_tray_v1';
 
   // Fallback spot snapshot (verified 31 Dec 2026) used only if live API is unreachable
   const FALLBACK_RATES = {
-    xauUsd: 3553.73,
-    xagUsd: 41.96,
+    xauUsd: 3584.76,
+    xagUsd: 42.84,
     usdInr: 93.77,
     isLive: false,
     updatedAt: null,
@@ -21,6 +22,7 @@
 
   let rateState = { ...FALLBACK_RATES };
   let activeUnit = 10; // 10g or 1g
+  let includeGst = true; // Match Indian retail/Goodreturns benchmark incl. 3% GST by default
   let activeFilter = 'all';
   let currentQvId = null;
 
@@ -264,8 +266,9 @@
 
   // Compute per-gram INR rates from spot + USD/INR + India duty approx
   const getRatesPerGram = () => {
-    const gold24PerGram = (rateState.xauUsd / TROY_OZ_GRAMS) * rateState.usdInr * INDIA_DUTY_FACTOR;
-    const silver999PerGram = (rateState.xagUsd / TROY_OZ_GRAMS) * rateState.usdInr * INDIA_DUTY_FACTOR;
+    const taxFactor = INDIA_DUTY_FACTOR * (includeGst ? INDIA_GST_FACTOR : 1);
+    const gold24PerGram = (rateState.xauUsd / TROY_OZ_GRAMS) * rateState.usdInr * taxFactor;
+    const silver999PerGram = (rateState.xagUsd / TROY_OZ_GRAMS) * rateState.usdInr * taxFactor;
     return {
       '24k': gold24PerGram,
       '22k': gold24PerGram * (22 / 24),
@@ -1014,6 +1017,19 @@
         updateRateDisplays();
       })
     );
+    $$('.gst-btn').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        includeGst = btn.dataset.gst === 'incl';
+        $$('.gst-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const sub = $('#rateSubtitle');
+        if (sub) {
+          sub.textContent = includeGst
+            ? 'Indicative Indian retail rates from live XAU/XAG spot + 15% import duty (10% BCD + 5% AIDC) + 3% GST. Excludes making charges.'
+            : 'Indicative Indian bullion rates from live XAU/XAG spot + 15% import duty (10% BCD + 5% AIDC). Excludes 3% GST & making charges.';
+        }
+        updateRateDisplays();
+      })
+    );
     $('#refreshRates')?.addEventListener('click', () => fetchLiveRates(true));
     $('#calcPurity')?.addEventListener('change', updateCalculator);
     $('#calcWeight')?.addEventListener('input', updateCalculator);
@@ -1021,7 +1037,7 @@
       const purityLabel = $('#calcPurity').selectedOptions[0].textContent;
       const grams = $('#calcWeight').value || '10';
       const est = $('#calcOutput').textContent;
-      openWhatsApp(`Hello Your Store, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} (excl. GST & making)\n\nPlease share your final showroom rate.`);
+      openWhatsApp(`Hello Your Store, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} ${includeGst ? '(incl. 3% GST, excl. making)' : '(excl. GST & making)'}\n\nPlease share your final showroom rate.`);
     });
 
     // Bespoke Inquiry Form → Direct to WhatsApp
