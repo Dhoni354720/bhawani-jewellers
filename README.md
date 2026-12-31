@@ -29,7 +29,7 @@ Then visit `http://127.0.0.1:8000`.
 One hosted link works as both a generic portfolio template **and** a custom demo for any jewellery store:
 
 - **Generic template (bare URL):** `https://dhoni354720.github.io/bhawani-jewellers/`
-- **Palak Gold (Dark Theme + Plain `PG` Crest):** `https://dhoni354720.github.io/bhawani-jewellers/?client=palak`
+- **Palak Gold (White & Red Theme + Custom `PG` Medallion Logo):** `https://dhoni354720.github.io/bhawani-jewellers/?client=palak`
 - **Shree Hari Jewellers (Ivory Light Theme + Plain `SH` Crest):** `https://dhoni354720.github.io/bhawani-jewellers/?client=shreehari`
 - **Custom client demo:** `https://dhoni354720.github.io/bhawani-jewellers/?name=Vanita%20Jewellers&hi=वनिता%20ज्वेलर्स&city=Thane&wa=919876543210`
 

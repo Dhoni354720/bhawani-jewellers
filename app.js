@@ -14,11 +14,12 @@
   const CLIENT_PRESETS = {
     palak: {
       name: 'Palak Gold',
-      sub: 'FINE GOLD',
+      sub: 'SINCE 2006',
       hi: 'पलक गोल्ड',
       initials: 'PG',
-      plainLogo: true,
-      theme: 'dark',
+      logoImg: 'assets/images/palak-gold-logo.png',
+      tag: 'Since 2006 · 19 Years of Trust',
+      theme: 'white-red',
     },
     shreehari: {
       name: 'Shree Hari Jewellers',
@@ -55,15 +56,16 @@
   const rawCity = cleanParam('city', 40);
   const rawAddr = cleanParam('addr', 140);
   const rawEmail = cleanParam('email', 80);
-  const rawTag = cleanParam('tag', 60);
-  const themeParam = (cleanParam('theme', 12) || preset.theme || 'dark').toLowerCase();
-  const isLightTheme = themeParam === 'light';
+  const rawTag = cleanParam('tag', 60) || preset.tag || '';
+  const themeParam = (cleanParam('theme', 16) || preset.theme || 'dark').toLowerCase();
+  const isLightTheme = themeParam === 'light' || themeParam === 'white-red';
   const plainLogo = cleanParam('plain', 4) === '1' || Boolean(preset.plainLogo);
+  const logoImg = preset.logoImg || '';
   const whatsappDigits = normalizePhone(cleanParam('wa', 24) || cleanParam('phone', 24));
 
-  // Apply light theme as early as possible to avoid flash
-  if (isLightTheme) {
-    document.documentElement.setAttribute('data-theme', 'light');
+  // Apply theme as early as possible to avoid flash
+  if (themeParam === 'light' || themeParam === 'white-red') {
+    document.documentElement.setAttribute('data-theme', themeParam);
   } else {
     document.documentElement.removeAttribute('data-theme');
   }
@@ -131,24 +133,34 @@
       }
       if (footerCopy) footerCopy.textContent = `${brandFull}. Demo Preview.`;
 
-      // Update SVG crest with safe client initials
-      const diamond = $('#crestDiamondMark');
-      const initGroup = $('#crestInitialsMark');
-      const initText = $('#crestInitialsText');
-      if (diamond && initGroup && initText && autoInitials) {
-        diamond.style.display = 'none';
-        initGroup.style.display = '';
-        initText.textContent = autoInitials;
-        if (autoInitials.length >= 3) initText.setAttribute('font-size', '17');
+      // Update SVG crest OR swap in real client logo image if preset provides one
+      if (logoImg) {
+        $$('.brand-crest, .footer-crest').forEach((svgEl) => {
+          const img = document.createElement('img');
+          img.src = logoImg;
+          img.alt = `${brandFull} logo`;
+          img.className = `${svgEl.getAttribute('class') || ''} brand-logo-img`.trim();
+          svgEl.replaceWith(img);
+        });
+      } else {
+        const diamond = $('#crestDiamondMark');
+        const initGroup = $('#crestInitialsMark');
+        const initText = $('#crestInitialsText');
+        if (diamond && initGroup && initText && autoInitials) {
+          diamond.style.display = 'none';
+          initGroup.style.display = '';
+          initText.textContent = autoInitials;
+          if (autoInitials.length >= 3) initText.setAttribute('font-size', '17');
 
-        if (plainLogo) {
-          // Clean plain-initials luxury emblem (centered initials, minimal border)
-          const topGem = initGroup.querySelector('polygon');
-          const bottomLine = initGroup.querySelector('line');
-          if (topGem) topGem.style.display = 'none';
-          if (bottomLine) bottomLine.style.display = 'none';
-          initText.setAttribute('y', '40');
-          initText.setAttribute('font-size', autoInitials.length >= 3 ? '18' : '24');
+          if (plainLogo) {
+            // Clean plain-initials luxury emblem (centered initials, minimal border)
+            const topGem = initGroup.querySelector('polygon');
+            const bottomLine = initGroup.querySelector('line');
+            if (topGem) topGem.style.display = 'none';
+            if (bottomLine) bottomLine.style.display = 'none';
+            initText.setAttribute('y', '40');
+            initText.setAttribute('font-size', autoInitials.length >= 3 ? '18' : '24');
+          }
         }
       }
 
@@ -973,8 +985,8 @@
         const twinkle = 0.65 + 0.35 * Math.sin(time * 2 + p.phase);
         const px = p.x + mx * (p.isBokeh ? 0.8 : 0.35);
         const py = p.y + my * (p.isBokeh ? 0.8 : 0.35);
-        const rgb = isLightTheme ? '168, 124, 42' : '248, 224, 158';
-        const sparkRgb = isLightTheme ? '156, 112, 30' : '252, 234, 178';
+        const rgb = themeParam === 'white-red' ? '156, 20, 52' : isLightTheme ? '168, 124, 42' : '248, 224, 158';
+        const sparkRgb = themeParam === 'white-red' ? '141, 14, 42' : isLightTheme ? '156, 112, 30' : '252, 234, 178';
 
         if (p.isBokeh) {
           const grad = ctx.createRadialGradient(px, py, 0, px, py, p.r * 2.4);
