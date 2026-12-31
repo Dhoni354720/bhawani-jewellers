@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VANITA JEWELLERS — Interactive Experience, Live Gold Rates & WhatsApp
+   FINE JEWELLERY TEMPLATE — Interactive Experience, Live Gold Rates & WhatsApp
    ========================================================================== */
 
 (() => {
@@ -9,7 +9,7 @@
   const TROY_OZ_GRAMS = 31.1034768;
   const INDIA_DUTY_FACTOR = 1.15; // India bullion customs duty: 10% BCD + 5% AIDC
   const INDIA_GST_FACTOR = 1.03;  // 3% GST (toggleable in Live Bullion Desk)
-  const STORAGE_KEY = 'vanita_inquiry_tray_v1';
+  const STORAGE_KEY = 'jewellery_template_tray_v1';
 
   // Fallback spot snapshot (verified 31 Dec 2026) used only if live API is unreachable
   const FALLBACK_RATES = {
@@ -32,7 +32,7 @@
   const COLLECTIONS = [
     {
       id: 'col-earrings',
-      kicker: 'Vanita Signature',
+      kicker: 'Signature Collection',
       title: 'Jhumka & Earrings',
       filter: 'earrings',
       image: 'assets/images/cat-earrings.jpg',
@@ -934,7 +934,7 @@
       if (waIdBtn) {
         const p = PRODUCTS.find((x) => x.id === waIdBtn.dataset.waId);
         if (p) {
-          const msg = `Hello Vanita Jewellers, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
+          const msg = `Hello Your Store, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
           openWhatsApp(msg);
         }
         return;
@@ -942,7 +942,7 @@
 
       const waItemBtn = e.target.closest('[data-wa-item]');
       if (waItemBtn) {
-        openWhatsApp(`Hello Vanita Jewellers, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
+        openWhatsApp(`Hello Your Store, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
       }
     });
 
@@ -962,7 +962,7 @@
     $('#qvWaBtn')?.addEventListener('click', () => {
       const p = PRODUCTS.find((x) => x.id === currentQvId);
       if (!p) return;
-      const msg = `Hello Vanita Jewellers, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
+      const msg = `Hello Your Store, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
       openWhatsApp(msg);
     });
 
@@ -997,7 +997,7 @@
         .map((id) => PRODUCTS.find((p) => p.id === id))
         .filter(Boolean)
         .map((p, i) => `${i + 1}. ${p.title} (${p.purity}, ${p.weightDisplay})`);
-      const msg = `Hello Vanita Jewellers, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
+      const msg = `Hello Your Store, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
       openWhatsApp(msg);
     });
 
@@ -1037,7 +1037,7 @@
       const purityLabel = $('#calcPurity').selectedOptions[0].textContent;
       const grams = $('#calcWeight').value || '10';
       const est = $('#calcOutput').textContent;
-      openWhatsApp(`Hello Vanita Jewellers, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} ${includeGst ? '(incl. 3% GST, excl. making)' : '(excl. GST & making)'}\n\nPlease share your final showroom rate.`);
+      openWhatsApp(`Hello Your Store, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} ${includeGst ? '(incl. 3% GST, excl. making)' : '(excl. GST & making)'}\n\nPlease share your final showroom rate.`);
     });
 
     // Bespoke Inquiry Form → Direct to WhatsApp
@@ -1049,7 +1049,7 @@
       const note = $('#inqMessage').value.trim();
 
       const msg = [
-        `Hello Vanita Jewellers, I would like to make an inquiry:`,
+        `Hello Your Store, I would like to make an inquiry:`,
         `• Name: ${name}`,
         contact ? `• Contact: ${contact}` : null,
         `• Service: ${service}`,
@@ -1067,7 +1067,7 @@
       e.preventDefault();
       const val = $('#newsletterInput').value.trim();
       if (!val) return;
-      openWhatsApp(`Hello Vanita Jewellers, please add me to your daily gold rate & collection updates. Contact: ${val}`);
+      openWhatsApp(`Hello Your Store, please add me to your daily gold rate & collection updates. Contact: ${val}`);
       e.target.reset();
     });
   };

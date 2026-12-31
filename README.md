@@ -1,4 +1,4 @@
-# Vanita Jewellers (वनिता ज्वेलर्स)
+# Fine Jewellery Showcase Template
 
 A luxury dark obsidian & champagne-gold jewellery showcase website featuring real-time gold & silver bullion rates, interactive filtering, a saved Inquiry Tray, and direct WhatsApp ordering/inquiry.
 
@@ -19,7 +19,7 @@ python3 -m http.server 8000
 Then visit `http://127.0.0.1:8000`.
 
 ## Project Structure
-- `index.html` — Semantic layout & custom SVG `VJ` octagonal diamond-cut monogram crest
+- `index.html` — Semantic layout & custom SVG minimal geometric diamond-cut SVG emblem
 - `styles.css` — Obsidian & champagne-gold design system and mobile-first responsive rules
 - `app.js` — Live gold rate engine, sliders, filters, Inquiry Tray, animations, and WhatsApp links
 - `assets/images/` — High-resolution dark-studio jewellery & atelier visuals
