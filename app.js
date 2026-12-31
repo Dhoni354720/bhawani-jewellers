@@ -5,11 +5,181 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = ''; // Add country code + phone number to enable direct WhatsApp
+  // ------------------------------------------------------------------------
+  // DYNAMIC URL PERSONALIZER (?name=&hi=&wa=&city=&addr=&email=&sub=&initials=&tag=)
+  // Lets one hosted template instantly render a custom demo for any jeweller.
+  // ------------------------------------------------------------------------
+  const params = new URLSearchParams(window.location.search);
+  const cleanParam = (key, max = 80) => (params.get(key) || '').trim().slice(0, max);
+
+  const normalizePhone = (raw) => {
+    const digits = raw.replace(/\D/g, '');
+    if (digits.length === 10) return '91' + digits;
+    if (digits.length >= 11 && digits.length <= 15) return digits;
+    return '';
+  };
+
+  const formatPhoneDisplay = (digits) => {
+    if (!digits) return '';
+    if (digits.length === 12 && digits.startsWith('91')) return `+91 ${digits.slice(2)}`;
+    return `+${digits}`;
+  };
+
+  const rawName = cleanParam('name', 60);
+  const rawHi = cleanParam('hi', 40);
+  const rawSub = cleanParam('sub', 40);
+  const rawInitials = cleanParam('initials', 3).toUpperCase().replace(/[^A-Z0-9&]/g, '');
+  const rawCity = cleanParam('city', 40);
+  const rawAddr = cleanParam('addr', 140);
+  const rawEmail = cleanParam('email', 80);
+  const rawTag = cleanParam('tag', 60);
+  const whatsappDigits = normalizePhone(cleanParam('wa', 24) || cleanParam('phone', 24));
+
+  const isCustomBrand = Boolean(rawName);
+  const brandFull = rawName || 'Your Store';
+  const brandWords = brandFull.split(/\s+/).filter(Boolean);
+  const suffixRegex = /^(jewellers?|jewelers?|ornaments?|gold|silver|diamonds?|sons?|co\.?)$/i;
+  const primaryWord =
+    brandWords.length > 1 && suffixRegex.test(brandWords[brandWords.length - 1])
+      ? brandWords.slice(0, -1).join(' ')
+      : brandWords[0] || 'YOUR BRAND';
+  const derivedSub =
+    brandWords.length > 1 && suffixRegex.test(brandWords[brandWords.length - 1])
+      ? brandWords[brandWords.length - 1].toUpperCase()
+      : 'JEWELLERS';
+  const autoInitials =
+    rawInitials ||
+    (brandWords.length >= 2
+      ? (brandWords[0][0] + brandWords[1][0]).toUpperCase()
+      : (brandWords[0] || '').slice(0, 2).toUpperCase());
+
+  const brandSlug = (rawName || 'template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'template';
+  const WHATSAPP_NUMBER = whatsappDigits; // Empty in bare template mode; live when ?wa= is supplied
   const TROY_OZ_GRAMS = 31.1034768;
   const INDIA_DUTY_FACTOR = 1.15; // India bullion customs duty: 10% BCD + 5% AIDC
   const INDIA_GST_FACTOR = 1.03;  // 3% GST (toggleable in Live Bullion Desk)
-  const STORAGE_KEY = 'jewellery_template_tray_v1';
+  const STORAGE_KEY = `jewellery_tray_${brandSlug}_v1`;
+
+  const applyBrandPersonalization = () => {
+    if (isCustomBrand) {
+      const titleSuffix = rawHi ? ` | ${rawHi}` : '';
+      document.title = `${brandFull} — Fine Gold & Silver Ornaments${titleSuffix}`;
+
+      const headerName = $('#headerBrandName');
+      const headerSub = $('#headerBrandSub');
+      const footerName = $('#footerBrandName');
+      const footerSub = $('#footerBrandSub');
+      const footerCopy = $('#footerCopyright');
+
+      if (headerName) headerName.textContent = primaryWord.toUpperCase();
+      if (headerSub) {
+        headerSub.textContent = '';
+        const baseSub = rawSub || derivedSub;
+        headerSub.append(document.createTextNode(baseSub));
+        if (rawHi) {
+          headerSub.append(document.createTextNode(' · '));
+          const span = document.createElement('span');
+          span.className = 'devanagari';
+          span.textContent = rawHi.split(/\s+/)[0];
+          headerSub.append(span);
+        }
+      }
+      if (footerName) footerName.textContent = primaryWord.toUpperCase();
+      if (footerSub) {
+        footerSub.textContent = '';
+        footerSub.append(document.createTextNode(rawSub || derivedSub));
+        if (rawHi) {
+          footerSub.append(document.createTextNode(' · '));
+          const span = document.createElement('span');
+          span.className = 'devanagari';
+          span.textContent = rawHi;
+          footerSub.append(span);
+        }
+      }
+      if (footerCopy) footerCopy.textContent = `${brandFull}. Demo Preview.`;
+
+      // Update SVG crest with safe client initials
+      const diamond = $('#crestDiamondMark');
+      const initGroup = $('#crestInitialsMark');
+      const initText = $('#crestInitialsText');
+      if (diamond && initGroup && initText && autoInitials) {
+        diamond.style.display = 'none';
+        initGroup.style.display = '';
+        initText.textContent = autoInitials;
+        if (autoInitials.length >= 3) initText.setAttribute('font-size', '17');
+      }
+
+      // Update featured collection kicker
+      COLLECTIONS[0].kicker = `${primaryWord} Signature`;
+
+      // Update brand aria-label
+      const brandLink = $('.brand');
+      if (brandLink) brandLink.setAttribute('aria-label', `${brandFull} Home`);
+    }
+
+    if (rawTag) {
+      const pill = $('#footerDemoPill');
+      if (pill) pill.textContent = `${rawTag} · Live Bullion Spot Feed`;
+    } else if (isCustomBrand) {
+      const pill = $('#footerDemoPill');
+      if (pill) pill.textContent = 'BIS 916 Hallmarked · Live Bullion Spot Feed';
+    }
+
+    if (rawEmail) {
+      const emailEl = $('#footerEmail');
+      if (emailEl) {
+        emailEl.textContent = rawEmail;
+        emailEl.href = `mailto:${rawEmail}`;
+      }
+    }
+
+    if (rawAddr || rawCity) {
+      const addrEl = $('#footerAddress');
+      if (addrEl) {
+        addrEl.textContent = rawAddr || `${brandFull} Showroom, ${rawCity}`;
+      }
+    }
+
+    if (WHATSAPP_NUMBER) {
+      const disp = formatPhoneDisplay(WHATSAPP_NUMBER);
+      const phoneEl = $('#footerPhone');
+      if (phoneEl) {
+        phoneEl.textContent = disp;
+        phoneEl.href = `tel:+${WHATSAPP_NUMBER}`;
+        phoneEl.style.display = '';
+      }
+      const intro = $('#bespokeIntroText');
+      if (intro) {
+        intro.textContent = '';
+        intro.append(document.createTextNode('Share your requirements and continue directly on WhatsApp at '));
+        const st = document.createElement('strong');
+        st.textContent = disp;
+        intro.append(st);
+        intro.append(document.createTextNode('.'));
+      }
+      const disc = $('.rate-disclaimer');
+      if (disc) {
+        disc.textContent = `*Indicative spot conversion includes 15% Indian customs duty (10% BCD + 5% AIDC) and optional 3% GST. Local bullion premiums may vary. Call/WhatsApp ${disp} for the exact live counter rate.`;
+      }
+      const waFloat = $('.wa-float');
+      if (waFloat) {
+        waFloat.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${brandFull}, I would like to enquire about your jewellery collection.`)}`;
+        waFloat.target = '_blank';
+        waFloat.rel = 'noopener';
+        waFloat.setAttribute('aria-label', 'Chat directly on WhatsApp');
+      }
+      const waLabel = $('.wa-float-label');
+      if (waLabel) waLabel.textContent = 'WhatsApp';
+
+      const mobileCta = $('.mobile-wa-btn');
+      if (mobileCta) {
+        mobileCta.textContent = 'Chat on WhatsApp';
+        mobileCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${brandFull}, I would like to enquire about your jewellery collection.`)}`;
+        mobileCta.target = '_blank';
+        mobileCta.rel = 'noopener';
+      }
+    }
+  };
 
   // Fallback spot snapshot (verified 31 Dec 2026) used only if live API is unreachable
   const FALLBACK_RATES = {
@@ -934,7 +1104,7 @@
       if (waIdBtn) {
         const p = PRODUCTS.find((x) => x.id === waIdBtn.dataset.waId);
         if (p) {
-          const msg = `Hello Your Store, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
+          const msg = `Hello ${brandFull}, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
           openWhatsApp(msg);
         }
         return;
@@ -942,7 +1112,7 @@
 
       const waItemBtn = e.target.closest('[data-wa-item]');
       if (waItemBtn) {
-        openWhatsApp(`Hello Your Store, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
+        openWhatsApp(`Hello ${brandFull}, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
       }
     });
 
@@ -962,7 +1132,7 @@
     $('#qvWaBtn')?.addEventListener('click', () => {
       const p = PRODUCTS.find((x) => x.id === currentQvId);
       if (!p) return;
-      const msg = `Hello Your Store, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
+      const msg = `Hello ${brandFull}, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
       openWhatsApp(msg);
     });
 
@@ -997,7 +1167,7 @@
         .map((id) => PRODUCTS.find((p) => p.id === id))
         .filter(Boolean)
         .map((p, i) => `${i + 1}. ${p.title} (${p.purity}, ${p.weightDisplay})`);
-      const msg = `Hello Your Store, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
+      const msg = `Hello ${brandFull}, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
       openWhatsApp(msg);
     });
 
@@ -1037,7 +1207,7 @@
       const purityLabel = $('#calcPurity').selectedOptions[0].textContent;
       const grams = $('#calcWeight').value || '10';
       const est = $('#calcOutput').textContent;
-      openWhatsApp(`Hello Your Store, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} ${includeGst ? '(incl. 3% GST, excl. making)' : '(excl. GST & making)'}\n\nPlease share your final showroom rate.`);
+      openWhatsApp(`Hello ${brandFull}, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} ${includeGst ? '(incl. 3% GST, excl. making)' : '(excl. GST & making)'}\n\nPlease share your final showroom rate.`);
     });
 
     // Bespoke Inquiry Form → Direct to WhatsApp
@@ -1049,7 +1219,7 @@
       const note = $('#inqMessage').value.trim();
 
       const msg = [
-        `Hello Your Store, I would like to make an inquiry:`,
+        `Hello ${brandFull}, I would like to make an inquiry:`,
         `• Name: ${name}`,
         contact ? `• Contact: ${contact}` : null,
         `• Service: ${service}`,
@@ -1067,7 +1237,7 @@
       e.preventDefault();
       const val = $('#newsletterInput').value.trim();
       if (!val) return;
-      openWhatsApp(`Hello Your Store, please add me to your daily gold rate & collection updates. Contact: ${val}`);
+      openWhatsApp(`Hello ${brandFull}, please add me to your daily gold rate & collection updates. Contact: ${val}`);
       e.target.reset();
     });
   };
@@ -1079,6 +1249,7 @@
     const yearEl = $('#yearNow');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+    applyBrandPersonalization();
     renderFeatured();
     renderCategories();
     renderProducts();

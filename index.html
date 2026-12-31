@@ -38,12 +38,20 @@
         <stop offset="100%" stop-color="#8c6725" />
       </linearGradient>
       <symbol id="brand-crest" viewBox="0 0 64 64">
-        <!-- Minimal geometric diamond-cut template emblem (no brand initials) -->
-        <polygon points="32,4 52,12 60,32 52,52 32,60 12,52 4,32 12,12" fill="rgba(11,10,8,0.9)" stroke="url(#tmplGoldGrad)" stroke-width="1.4" />
-        <polygon points="32,12 46,32 32,52 18,32" fill="none" stroke="url(#tmplGoldGrad)" stroke-width="1.3" />
-        <polygon points="32,21 40,32 32,43 24,32" fill="url(#tmplGoldGrad)" opacity="0.88" />
-        <polygon points="32,26 35,32 32,38 29,32" fill="#0d0b08" />
-        <circle cx="32" cy="32" r="1.8" fill="#fff0c6" />
+        <!-- Minimal geometric diamond-cut template emblem (auto-switches to initials when ?name= is passed) -->
+        <polygon points="32,4 52,12 60,32 52,52 32,60 12,52 4,32 12,12" fill="rgba(11,10,8,0.92)" stroke="url(#tmplGoldGrad)" stroke-width="1.45" />
+        <polygon points="32,9 48,15.5 55,32 48,48.5 32,55 16,48.5 9,32 16,15.5" fill="none" stroke="url(#tmplGoldGrad)" stroke-width="0.8" opacity="0.58" />
+        <g id="crestDiamondMark">
+          <polygon points="32,14 44,32 32,50 20,32" fill="none" stroke="url(#tmplGoldGrad)" stroke-width="1.25" />
+          <polygon points="32,22 39,32 32,42 25,32" fill="url(#tmplGoldGrad)" opacity="0.88" />
+          <polygon points="32,26.5 34.8,32 32,37.5 29.2,32" fill="#0d0b08" />
+          <circle cx="32" cy="32" r="1.7" fill="#fff0c6" />
+        </g>
+        <g id="crestInitialsMark" style="display:none">
+          <polygon points="32,11.5 34.8,14.5 32,17.5 29.2,14.5" fill="#fff0c6" opacity="0.95" />
+          <text id="crestInitialsText" x="32" y="39" text-anchor="middle" fill="url(#tmplGoldGrad)" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="600" letter-spacing="1"></text>
+          <line x1="21" y1="47.5" x2="43" y2="47.5" stroke="url(#tmplGoldGrad)" stroke-width="0.95" opacity="0.8" />
+        </g>
       </symbol>
     </defs>
   </svg>
@@ -56,8 +64,8 @@
           <use href="#brand-crest" />
         </svg>
         <div class="brand-text">
-          <span class="brand-name">YOUR BRAND</span>
-          <span class="brand-sub">FINE JEWELLERY</span>
+          <span class="brand-name" id="headerBrandName">YOUR BRAND</span>
+          <span class="brand-sub" id="headerBrandSub">FINE JEWELLERY</span>
         </div>
       </a>
 
@@ -497,7 +505,7 @@
           <form class="bespoke-form" id="bespokeForm">
             <div class="bespoke-intro">
               <h3>Begin Your Inquiry</h3>
-              <p>Share your requirements below to prepare an instant inquiry message.</p>
+              <p id="bespokeIntroText">Share your requirements below to prepare an instant inquiry message.</p>
             </div>
 
             <div class="field">
@@ -555,8 +563,8 @@
             <use href="#brand-crest" />
           </svg>
           <div>
-            <div class="footer-logo">YOUR BRAND</div>
-            <div class="footer-tagline">FINE GOLD &amp; SILVER ORNAMENTS</div>
+            <div class="footer-logo" id="footerBrandName">YOUR BRAND</div>
+            <div class="footer-tagline" id="footerBrandSub">FINE GOLD &amp; SILVER ORNAMENTS</div>
           </div>
         </div>
 
@@ -592,8 +600,9 @@
 
         <div class="footer-col">
           <h4>Visit &amp; Contact</h4>
-          <a href="mailto:hello@yourdomain.example">hello@yourdomain.example</a>
-          <span class="footer-address">Your Showroom Address<br />City, State – 000000</span>
+          <a id="footerPhone" href="#" style="display:none"></a>
+          <a id="footerEmail" href="mailto:hello@yourdomain.example">hello@yourdomain.example</a>
+          <span class="footer-address" id="footerAddress">Your Showroom Address<br />City, State – 000000</span>
         </div>
 
         <div class="footer-col footer-newsletter">
@@ -609,8 +618,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="yearNow"></span> Your Brand. Showcase Template.</span>
-        <span class="demo-pill">Jewellery Showcase Template &middot; Live Bullion Spot Feed</span>
+        <span>&copy; <span id="yearNow"></span> <span id="footerCopyright">Your Brand. Showcase Template.</span></span>
+        <span class="demo-pill" id="footerDemoPill">Jewellery Showcase Template &middot; Live Bullion Spot Feed</span>
       </div>
     </div>
   </footer>

@@ -25,6 +25,22 @@ Then visit `http://127.0.0.1:8000`.
 - `assets/images/` — High-resolution dark-studio jewellery & atelier visuals
 - `images/` — Original uploaded reference images
 
+## Instant Brand Personalization (URL Parameters)
+One hosted link works as both a generic portfolio template **and** a custom demo for any jewellery store:
+
+- **Generic template (bare URL):** `https://dhoni354720.github.io/bhawani-jewellers/`
+- **Personalized demo:** `https://dhoni354720.github.io/bhawani-jewellers/?name=Vanita%20Jewellers&hi=वनिता%20ज्वेलर्स&city=Thane&wa=919876543210`
+
+Supported query params:
+- `name` — Shop name (updates title, header, footer, copyright, crest initials, and inquiry messages)
+- `hi` — Optional Hindi/Devanagari name
+- `wa` — WhatsApp number (10-digit Indian numbers automatically get `91` prepended)
+- `city` / `addr` — Showroom city or full address
+- `email` — Store contact email
+- `sub` — Custom subtitle (defaults to `JEWELLERS` or last word of `name`)
+- `initials` — Custom crest initials (up to 3 characters)
+- `tag` — Custom tagline pill in footer
+
 ## Hosting on GitHub Pages
 1. Go to **Settings → Pages** in this repository.
 2. Under **Build and deployment**, select **Deploy from a branch**.
