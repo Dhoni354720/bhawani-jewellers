@@ -9,8 +9,31 @@
   // DYNAMIC URL PERSONALIZER (?name=&hi=&wa=&city=&addr=&email=&sub=&initials=&tag=)
   // Lets one hosted template instantly render a custom demo for any jeweller.
   // ------------------------------------------------------------------------
+  // Preset client demo profiles (?client=palak or ?client=shreehari)
+  // Full URL params still work and override any preset field.
+  const CLIENT_PRESETS = {
+    palak: {
+      name: 'Palak Gold',
+      sub: 'FINE GOLD',
+      hi: 'पलक गोल्ड',
+      initials: 'PG',
+      plainLogo: true,
+      theme: 'dark',
+    },
+    shreehari: {
+      name: 'Shree Hari Jewellers',
+      sub: 'JEWELLERS',
+      hi: 'श्री हरी',
+      initials: 'SH',
+      plainLogo: true,
+      theme: 'light',
+    },
+  };
+
   const params = new URLSearchParams(window.location.search);
   const cleanParam = (key, max = 80) => (params.get(key) || '').trim().slice(0, max);
+  const presetKey = cleanParam('client', 32).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const preset = CLIENT_PRESETS[presetKey] || {};
 
   const normalizePhone = (raw) => {
     const digits = raw.replace(/\D/g, '');
@@ -25,15 +48,25 @@
     return `+${digits}`;
   };
 
-  const rawName = cleanParam('name', 60);
-  const rawHi = cleanParam('hi', 40);
-  const rawSub = cleanParam('sub', 40);
-  const rawInitials = cleanParam('initials', 3).toUpperCase().replace(/[^A-Z0-9&]/g, '');
+  const rawName = cleanParam('name', 60) || preset.name || '';
+  const rawHi = cleanParam('hi', 40) || preset.hi || '';
+  const rawSub = cleanParam('sub', 40) || preset.sub || '';
+  const rawInitials = (cleanParam('initials', 3) || preset.initials || '').toUpperCase().replace(/[^A-Z0-9&]/g, '');
   const rawCity = cleanParam('city', 40);
   const rawAddr = cleanParam('addr', 140);
   const rawEmail = cleanParam('email', 80);
   const rawTag = cleanParam('tag', 60);
+  const themeParam = (cleanParam('theme', 12) || preset.theme || 'dark').toLowerCase();
+  const isLightTheme = themeParam === 'light';
+  const plainLogo = cleanParam('plain', 4) === '1' || Boolean(preset.plainLogo);
   const whatsappDigits = normalizePhone(cleanParam('wa', 24) || cleanParam('phone', 24));
+
+  // Apply light theme as early as possible to avoid flash
+  if (isLightTheme) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
 
   const isCustomBrand = Boolean(rawName);
   const brandFull = rawName || 'Your Store';
@@ -80,7 +113,7 @@
           headerSub.append(document.createTextNode(' · '));
           const span = document.createElement('span');
           span.className = 'devanagari';
-          span.textContent = rawHi.split(/\s+/)[0];
+          span.textContent = rawHi.length <= 12 ? rawHi : rawHi.split(/\s+/)[0];
           headerSub.append(span);
         }
       }
@@ -107,6 +140,16 @@
         initGroup.style.display = '';
         initText.textContent = autoInitials;
         if (autoInitials.length >= 3) initText.setAttribute('font-size', '17');
+
+        if (plainLogo) {
+          // Clean plain-initials luxury emblem (centered initials, minimal border)
+          const topGem = initGroup.querySelector('polygon');
+          const bottomLine = initGroup.querySelector('line');
+          if (topGem) topGem.style.display = 'none';
+          if (bottomLine) bottomLine.style.display = 'none';
+          initText.setAttribute('y', '40');
+          initText.setAttribute('font-size', autoInitials.length >= 3 ? '18' : '24');
+        }
       }
 
       // Update featured collection kicker
@@ -930,17 +973,19 @@
         const twinkle = 0.65 + 0.35 * Math.sin(time * 2 + p.phase);
         const px = p.x + mx * (p.isBokeh ? 0.8 : 0.35);
         const py = p.y + my * (p.isBokeh ? 0.8 : 0.35);
+        const rgb = isLightTheme ? '168, 124, 42' : '248, 224, 158';
+        const sparkRgb = isLightTheme ? '156, 112, 30' : '252, 234, 178';
 
         if (p.isBokeh) {
           const grad = ctx.createRadialGradient(px, py, 0, px, py, p.r * 2.4);
-          grad.addColorStop(0, `rgba(248, 224, 158, ${p.alpha * twinkle})`);
-          grad.addColorStop(1, 'rgba(248, 224, 158, 0)');
+          grad.addColorStop(0, `rgba(${rgb}, ${p.alpha * twinkle})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(px, py, p.r * 2.4, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(252, 234, 178, ${p.alpha * twinkle})`;
+          ctx.fillStyle = `rgba(${sparkRgb}, ${p.alpha * twinkle})`;
           ctx.beginPath();
           ctx.arc(px, py, p.r, 0, Math.PI * 2);
           ctx.fill();

@@ -29,9 +29,14 @@ Then visit `http://127.0.0.1:8000`.
 One hosted link works as both a generic portfolio template **and** a custom demo for any jewellery store:
 
 - **Generic template (bare URL):** `https://dhoni354720.github.io/bhawani-jewellers/`
-- **Personalized demo:** `https://dhoni354720.github.io/bhawani-jewellers/?name=Vanita%20Jewellers&hi=वनिता%20ज्वेलर्स&city=Thane&wa=919876543210`
+- **Palak Gold (Dark Theme + Plain `PG` Crest):** `https://dhoni354720.github.io/bhawani-jewellers/?client=palak`
+- **Shree Hari Jewellers (Ivory Light Theme + Plain `SH` Crest):** `https://dhoni354720.github.io/bhawani-jewellers/?client=shreehari`
+- **Custom client demo:** `https://dhoni354720.github.io/bhawani-jewellers/?name=Vanita%20Jewellers&hi=वनिता%20ज्वेलर्स&city=Thane&wa=919876543210`
 
 Supported query params:
+- `client` — Built-in presets (`palak`, `shreehari`)
+- `theme` — `dark` (default) or `light` (Royal Ivory & Antique Gold)
+- `plain` — Set `1` for minimal plain-initials crest
 - `name` — Shop name (updates title, header, footer, copyright, crest initials, and inquiry messages)
 - `hi` — Optional Hindi/Devanagari name
 - `wa` — WhatsApp number (10-digit Indian numbers automatically get `91` prepended)
