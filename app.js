@@ -1,14 +1,14 @@
 /* ==========================================================================
-   BHAWANI JEWELLERS — Interactive Experience, Live Gold Rates & WhatsApp
+   FINE JEWELLERY TEMPLATE — Interactive Experience, Live Gold Rates & WhatsApp
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '919029888120';
+  const WHATSAPP_NUMBER = ''; // Add country code + phone number to enable direct WhatsApp
   const TROY_OZ_GRAMS = 31.1034768;
   const INDIA_DUTY_FACTOR = 1.06; // Approx. bullion import duty adjustment for indicative INR retail quote
-  const STORAGE_KEY = 'bhawani_inquiry_tray_v1';
+  const STORAGE_KEY = 'jewellery_template_tray_v1';
 
   // Fallback spot snapshot (verified 31 Dec 2026) used only if live API is unreachable
   const FALLBACK_RATES = {
@@ -30,7 +30,7 @@
   const COLLECTIONS = [
     {
       id: 'col-earrings',
-      kicker: 'Bhawani Signature',
+      kicker: 'Signature Collection',
       title: 'Jhumka & Earrings',
       filter: 'earrings',
       image: 'assets/images/cat-earrings.jpg',
@@ -241,8 +241,15 @@
   };
 
   const openWhatsApp = (message) => {
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank', 'noopener');
+    if (WHATSAPP_NUMBER) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(message).catch(() => {});
+    }
+    showToast('Inquiry message copied! (Template mode — add your WhatsApp number in app.js.)');
   };
 
   let toastTimer = null;
@@ -924,7 +931,7 @@
       if (waIdBtn) {
         const p = PRODUCTS.find((x) => x.id === waIdBtn.dataset.waId);
         if (p) {
-          const msg = `Hello Bhawani Jewellers, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
+          const msg = `Hello Your Store, I would like to enquire about:\n• ${p.title} (${p.purity}, Approx. ${p.weightDisplay})\n• Indicative Est.: ${formatINR(estimatePieceValue(p))}\n\nPlease share availability and final making quote.`;
           openWhatsApp(msg);
         }
         return;
@@ -932,7 +939,7 @@
 
       const waItemBtn = e.target.closest('[data-wa-item]');
       if (waItemBtn) {
-        openWhatsApp(`Hello Bhawani Jewellers, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
+        openWhatsApp(`Hello Your Store, I would like to enquire about: ${waItemBtn.dataset.waItem}.`);
       }
     });
 
@@ -952,7 +959,7 @@
     $('#qvWaBtn')?.addEventListener('click', () => {
       const p = PRODUCTS.find((x) => x.id === currentQvId);
       if (!p) return;
-      const msg = `Hello Bhawani Jewellers, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
+      const msg = `Hello Your Store, I am interested in:\n• ${p.title}\n• Purity: ${p.purity}\n• Approx. Weight: ${p.weightDisplay}\n• Indicative Metal Value: ${formatINR(estimatePieceValue(p))}\n\nPlease share full details & today's best price.`;
       openWhatsApp(msg);
     });
 
@@ -987,7 +994,7 @@
         .map((id) => PRODUCTS.find((p) => p.id === id))
         .filter(Boolean)
         .map((p, i) => `${i + 1}. ${p.title} (${p.purity}, ${p.weightDisplay})`);
-      const msg = `Hello Bhawani Jewellers, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
+      const msg = `Hello Your Store, I would like to enquire about these saved pieces:\n\n${lines.join('\n')}\n\nPlease share availability & today's quote.`;
       openWhatsApp(msg);
     });
 
@@ -1014,7 +1021,7 @@
       const purityLabel = $('#calcPurity').selectedOptions[0].textContent;
       const grams = $('#calcWeight').value || '10';
       const est = $('#calcOutput').textContent;
-      openWhatsApp(`Hello Bhawani Jewellers, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} (excl. GST & making)\n\nPlease share your final showroom rate.`);
+      openWhatsApp(`Hello Your Store, I would like to confirm today's rate:\n• Metal: ${purityLabel}\n• Weight: ${grams}g\n• Website Estimate: ${est} (excl. GST & making)\n\nPlease share your final showroom rate.`);
     });
 
     // Bespoke Inquiry Form → Direct to WhatsApp
@@ -1026,7 +1033,7 @@
       const note = $('#inqMessage').value.trim();
 
       const msg = [
-        `Hello Bhawani Jewellers, I would like to make an inquiry:`,
+        `Hello Your Store, I would like to make an inquiry:`,
         `• Name: ${name}`,
         contact ? `• Contact: ${contact}` : null,
         `• Service: ${service}`,
@@ -1035,7 +1042,6 @@
         .filter(Boolean)
         .join('\n');
 
-      showToast('Opening WhatsApp with your inquiry details…');
       openWhatsApp(msg);
       e.target.reset();
     });
@@ -1045,8 +1051,7 @@
       e.preventDefault();
       const val = $('#newsletterInput').value.trim();
       if (!val) return;
-      showToast('Redirecting to WhatsApp for daily rate alerts…');
-      openWhatsApp(`Hello Bhawani Jewellers, please add me to your daily gold rate & collection updates. Contact: ${val}`);
+      openWhatsApp(`Hello Your Store, please add me to your daily gold rate & collection updates. Contact: ${val}`);
       e.target.reset();
     });
   };

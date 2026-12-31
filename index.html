@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhawani Jewellers — Fine Gold &amp; Silver Ornaments | भवानी ज्वैलर्स</title>
+  <title>Fine Jewellery Showcase Template — Gold &amp; Silver Ornaments</title>
   <meta
     name="description"
-    content="Bhawani Jewellers — Showcase of BIS Hallmarked 22K gold ornaments, bridal necklaces, mangalsutras, engraved kadas, rings, and sterling silver creations with live gold rates and instant WhatsApp inquiry."
+    content="Your Brand — Showcase of BIS Hallmarked 22K gold ornaments, bridal necklaces, mangalsutras, engraved kadas, rings, and sterling silver creations with live gold rates and instant WhatsApp inquiry."
   />
 
   <!-- Luxury Editorial Typography -->
@@ -32,31 +32,18 @@
   <!-- Reusable SVG Logo Crest Def -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="bjGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f8e8b8" />
-        <stop offset="48%" stop-color="#d4ad61" />
-        <stop offset="100%" stop-color="#8c6829" />
+      <linearGradient id="tmplGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff0c6" />
+        <stop offset="50%" stop-color="#d7b060" />
+        <stop offset="100%" stop-color="#8c6725" />
       </linearGradient>
-      <linearGradient id="bjCrimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#d94246" />
-        <stop offset="100%" stop-color="#8f1c20" />
-      </linearGradient>
-      <symbol id="bj-crest" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="28" fill="none" stroke="url(#bjGoldGrad)" stroke-width="1.3" stroke-dasharray="2.4 2.2" opacity="0.85" />
-        <circle cx="32" cy="32" r="24" fill="rgba(12,10,7,0.75)" stroke="url(#bjGoldGrad)" stroke-width="1.5" />
-        <!-- Ornate sun rays -->
-        <g stroke="url(#bjGoldGrad)" stroke-width="1" stroke-linecap="round" opacity="0.8">
-          <line x1="32" y1="1.5" x2="32" y2="5.5" />
-          <line x1="32" y1="58.5" x2="32" y2="62.5" />
-          <line x1="1.5" y1="32" x2="5.5" y2="32" />
-          <line x1="58.5" y1="32" x2="62.5" y2="32" />
-        </g>
-        <!-- Stylized BJ monogram inspired by Bhawani Jewellers logo -->
-        <path d="M22 21 h6.5 c4 0 6.5 2 6.5 5 c0 2.2 -1.3 3.8 -3.3 4.5 c2.6 0.6 4.1 2.4 4.1 5 c0 3.5 -2.8 5.5 -7.2 5.5 H22 Z M26 24.2 v4.9 h2.4 c1.8 0 2.8 -0.9 2.8 -2.4 c0 -1.6 -1 -2.5 -2.8 -2.5 Z M26 32.3 v5.5 h2.8 c2 0 3.1 -1 3.1 -2.8 c0 -1.7 -1.1 -2.7 -3.1 -2.7 Z" fill="url(#bjCrimsonGrad)" />
-        <path d="M40.5 21 h3.6 v14.5 c0 4.6 -2.6 7.5 -7.2 7.5 c-1.4 0 -2.6 -0.3 -3.5 -0.8 l0.9 -3.2 c0.7 0.4 1.5 0.6 2.3 0.6 c2.5 0 3.9 -1.5 3.9 -4.3 Z" fill="url(#bjGoldGrad)" />
-        <!-- Subtle diamond crown above J -->
-        <polygon points="42.3,13.5 45.2,16.5 42.3,19.5 39.4,16.5" fill="#f8e8b8" />
-        <circle cx="19.5" cy="30.5" r="1.4" fill="#f8e8b8" />
+      <symbol id="brand-crest" viewBox="0 0 64 64">
+        <!-- Minimal geometric diamond-cut template emblem (no brand initials) -->
+        <polygon points="32,4 52,12 60,32 52,52 32,60 12,52 4,32 12,12" fill="rgba(11,10,8,0.9)" stroke="url(#tmplGoldGrad)" stroke-width="1.4" />
+        <polygon points="32,12 46,32 32,52 18,32" fill="none" stroke="url(#tmplGoldGrad)" stroke-width="1.3" />
+        <polygon points="32,21 40,32 32,43 24,32" fill="url(#tmplGoldGrad)" opacity="0.88" />
+        <polygon points="32,26 35,32 32,38 29,32" fill="#0d0b08" />
+        <circle cx="32" cy="32" r="1.8" fill="#fff0c6" />
       </symbol>
     </defs>
   </svg>
@@ -64,13 +51,13 @@
   <!-- HEADER / FLOATING PILL NAVIGATION -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="Bhawani Jewellers Home">
+      <a href="#top" class="brand" aria-label="Home">
         <svg class="brand-crest" viewBox="0 0 64 64" aria-hidden="true">
-          <use href="#bj-crest" />
+          <use href="#brand-crest" />
         </svg>
         <div class="brand-text">
-          <span class="brand-name">BHAWANI</span>
-          <span class="brand-sub">JEWELLERS &middot; <span class="devanagari">भवानी</span></span>
+          <span class="brand-name">YOUR BRAND</span>
+          <span class="brand-sub">FINE JEWELLERY</span>
         </div>
       </a>
 
@@ -106,8 +93,8 @@
       <a href="#showcase">Showcase</a>
       <a href="#rates">Live Gold Rates</a>
       <a href="#bespoke">Bespoke Inquiry</a>
-      <a href="https://wa.me/919029888120?text=Hello%20Bhawani%20Jewellers%2C%20I%20would%20like%20to%20enquire%20about%20your%20jewellery%20collection." target="_blank" rel="noopener" class="mobile-wa-btn">
-        Chat on WhatsApp
+      <a href="#bespoke" class="mobile-wa-btn">
+        Inquire Now
       </a>
     </div>
   </header>
@@ -488,7 +475,7 @@
           </div>
 
           <p class="rate-disclaimer">
-            *Indicative spot conversion includes approximate bullion import duty (~6%) for realistic Indian reference pricing. Call/WhatsApp +91 9029888120 for exact live showroom counter rate.
+            *Indicative spot conversion includes approximate bullion import duty (~6%) for realistic Indian reference pricing. Contact your showroom for the exact live counter rate.
           </p>
         </div>
       </div>
@@ -506,7 +493,7 @@
           <form class="bespoke-form" id="bespokeForm">
             <div class="bespoke-intro">
               <h3>Begin Your Inquiry</h3>
-              <p>Share your requirements and continue directly with us on WhatsApp at <strong>+91 9029888120</strong>.</p>
+              <p>Share your requirements below to prepare an instant inquiry message.</p>
             </div>
 
             <div class="field">
@@ -561,20 +548,17 @@
       <div class="footer-top">
         <div class="footer-brand">
           <svg class="footer-crest" viewBox="0 0 64 64" aria-hidden="true">
-            <use href="#bj-crest" />
+            <use href="#brand-crest" />
           </svg>
           <div>
-            <div class="footer-logo">BHAWANI</div>
-            <div class="footer-tagline">JEWELLERS &middot; <span class="devanagari">भवानी ज्वैलर्स</span></div>
+            <div class="footer-logo">YOUR BRAND</div>
+            <div class="footer-tagline">FINE GOLD &amp; SILVER ORNAMENTS</div>
           </div>
         </div>
 
         <div class="footer-socials" aria-label="Contact links">
-          <a href="https://wa.me/919029888120" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <a href="#bespoke" aria-label="Inquiry Form">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </a>
-          <a href="tel:+919029888120" aria-label="Call Bhawani Jewellers">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
           <a href="#bespoke" aria-label="Instagram placeholder">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
@@ -604,9 +588,8 @@
 
         <div class="footer-col">
           <h4>Visit &amp; Contact</h4>
-          <a href="tel:+919029888120">+91 9029888120</a>
-          <a href="mailto:contact@bhawanijewellers.example">contact@bhawanijewellers.example</a>
-          <span class="footer-address">Shop No. 11, Demo Plaza, Station Road<br />Thakurli (E), Thane – 421201</span>
+          <a href="mailto:hello@yourdomain.example">hello@yourdomain.example</a>
+          <span class="footer-address">Your Showroom Address<br />City, State – 000000</span>
         </div>
 
         <div class="footer-col footer-newsletter">
@@ -622,8 +605,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="yearNow"></span> Bhawani Jewellers. Demo Showcase Website.</span>
-        <span class="demo-pill">Placeholder Email &amp; Address &middot; Live Bullion Spot Feed</span>
+        <span>&copy; <span id="yearNow"></span> Your Brand. Showcase Template.</span>
+        <span class="demo-pill">Jewellery Showcase Template &middot; Live Bullion Spot Feed</span>
       </div>
     </div>
   </footer>
@@ -696,17 +679,15 @@
 
   <!-- FLOATING WHATSAPP ACTION BUTTON -->
   <a
-    href="https://wa.me/919029888120?text=Hello%20Bhawani%20Jewellers%2C%20I%20am%20interested%20in%20your%20gold%20and%20silver%20jewellery%20collection."
-    target="_blank"
-    rel="noopener"
+    href="#bespoke"
     class="wa-float"
-    aria-label="Chat directly on WhatsApp"
+    aria-label="Open inquiry form"
   >
     <span class="wa-pulse" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
     </svg>
-    <span class="wa-float-label">WhatsApp</span>
+    <span class="wa-float-label">Inquire</span>
   </a>
 
   <!-- TOAST NOTIFICATION -->
